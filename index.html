@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Interactive basic and premium feedback card UI built with HTML, CSS and JavaScript.">
+<title>Feedback Card UI Upgrade</title><link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero"><h1>FEEDBACK CARD UI UPGRADE</h1><p>HTML | CSS | JS</p></header>
+
+  <section class="section basic-section">
+    <h2>BASIC FEEDBACK CARD</h2>
+    <form class="feedback-card basic-card" id="basic-form" novalidate>
+      <div class="bubble-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.8-3.4A7.5 7.5 0 1 1 20 11.5Z"/></svg></div>
+      <h3>Give Your Feedback</h3>
+      <p class="description">Your opinion helps us improve your experience.</p>
+      <div class="rating-options" role="group" aria-label="Choose your rating" data-rating-group="basic">
+        <button type="button" class="rating-option" data-rating="5" aria-pressed="false"><span>☻</span> Great!</button>
+        <button type="button" class="rating-option" data-rating="3" aria-pressed="false"><span>☻</span> It's okay</button>
+        <button type="button" class="rating-option" data-rating="1" aria-pressed="false"><span>☹</span> Not good</button>
+      </div>
+      <label class="field-label" for="basic-message">Any suggestions?</label>
+      <textarea id="basic-message" maxlength="250" placeholder="Share your thoughts..."></textarea>
+      <button class="submit-btn basic-submit" type="submit">Submit Feedback <span>→</span></button>
+      <p class="feedback-message" id="basic-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="section premium-section">
+    <h2>PREMIUM FEEDBACK CARD</h2>
+    <form class="feedback-card premium-card" id="premium-form" novalidate>
+      <div class="sparkle-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg></div>
+      <h3>Give Us Your <span>Feedback</span></h3>
+      <p class="description">Your feedback helps us grow and make things even better. Thank you! ♡</p>
+      <div class="rating-options premium-ratings" role="group" aria-label="Choose your rating" data-rating-group="premium">
+        <button type="button" class="rating-option" data-rating="5" aria-pressed="false"><span>☻</span> Great!</button>
+        <button type="button" class="rating-option" data-rating="3" aria-pressed="false"><span>☻</span> It's okay</button>
+        <button type="button" class="rating-option" data-rating="1" aria-pressed="false"><span>☹</span> Not good</button>
+      </div>
+      <label class="field-label premium-label" for="premium-message"><span class="bulb">♧</span> Share Your Suggestions</label>
+      <div class="textarea-wrap">
+        <textarea id="premium-message" maxlength="250" placeholder="What can we do better? Your ideas matter..."></textarea>
+        <span class="counter" id="char-count">0/250</span>
+      </div>
+      <button class="submit-btn premium-submit" type="submit"><span>➤</span> Send Feedback <b>→</b></button>
+      <p class="feedback-message premium-status" id="premium-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="code-panels" aria-label="Code examples">
+    <article class="code-panel">
+      <header><span class="dots"><i></i><i></i><i></i></span><b>HTML</b></header>
+      <pre><code>&lt;div class="rating-options"&gt;
+  &lt;button class="rating-option"
+    data-rating="5"&gt;Great!&lt;/button&gt;
+  &lt;button class="rating-option"
+    data-rating="3"&gt;It's okay&lt;/button&gt;
+  &lt;button class="rating-option"
+    data-rating="1"&gt;Not good&lt;/button&gt;
+&lt;/div&gt;
+&lt;textarea maxlength="250"&gt;&lt;/textarea&gt;
+&lt;button class="submit-btn"&gt;
+  Send Feedback →
+&lt;/button&gt;</code></pre>
+    </article>
+    <article class="code-panel">
+      <header><span class="dots"><i></i><i></i><i></i></span><b>CSS</b></header>
+      <pre><code>.premium-card {
+  border: 1px solid #deddf1;
+  border-radius: 20px;
+  padding: 25px;
+  background: linear-gradient(135deg,
+    #f7f5ff, #eef0ff);
+  box-shadow: 0 12px 30px #6c63ff18;
+}
+.premium-rating.is-selected {
+  background: linear-gradient(135deg,
+    #7357ff, #368cff);
+  color: #fff;
+  transform: translateY(-2px);
+}</code></pre>
+    </article>
+    <article class="code-panel wide">
+      <header><span class="dots"><i></i><i></i><i></i></span><b>JAVASCRIPT</b></header>
+      <pre><code>button.addEventListener("click", () =&gt; {
+  selectedRating = Number(button.dataset.rating);
+  buttons.forEach(item =&gt; {
+    const selected = item === button;
+    item.classList.toggle("is-selected", selected);
+    item.setAttribute("aria-pressed", String(selected));
+  });
+});
+form.addEventListener("submit", event =&gt; {
+  event.preventDefault();
+  if (!selectedRating) {
+    showMessage("Please select a rating first.", "error");
+    return;
+  }
+  showMessage("Thank you! Your feedback has been recorded.", "success");
+});</code></pre>
+    </article>
+  </section>
+  <footer>FOLLOW FOR MORE UI INSPIRATION 🚀</footer>
+</main>
+<script src="js/app.js"></script>
+</body></html>
